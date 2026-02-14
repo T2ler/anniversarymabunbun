@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Anniversary 🐰💞</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#cfcfcf;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+  position:relative;
+}
+
+/* พื้นผิว + grain */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1));
+  pointer-events:none;
+}
+
+.grain{
+  position:fixed;
+  inset:0;
+  background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:0.15;
+  pointer-events:none;
+}
+
+/* ไฟแดง */
+@keyframes redGlow{
+  0%{opacity:0.2;}
+  50%{opacity:0.4;}
+  100%{opacity:0.2;}
+}
+.red-light{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 90% 10%, rgba(255,0,0,0.5), transparent 60%);
+  animation:redGlow 6s ease-in-out infinite;
+  pointer-events:none;
+}
+
+/* แผ่นฟิล์ม */
+.film-board{
+  background:#111;
+  padding:40px 30px;
+  border-radius:15px;
+  width:420px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  position:relative;
+  color:#ff6b6b;
+}
+
+/* รูฟิล์มด้านบน */
+.film-board::before{
+  content:"";
+  position:absolute;
+  top:10px;
+  left:20px;
+  right:20px;
+  height:15px;
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 15px,
+      #000 15px,
+      #000 25px
+    );
+}
+
+/* หัวข้อ */
+h1{
+  text-align:center;
+  font-weight:500;
+  margin-bottom:20px;
+}
+
+/* ปุ่มเพลง */
+.music-btn{
+  display:block;
+  margin:0 auto 25px auto;
+  padding:10px 25px;
+  border:none;
+  border-radius:30px;
+  background:#d94c4c;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* grid รูป */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+/* กรอบฟิล์มย่อย */
+.film-frame{
+  background:#000;
+  padding:10px;
+  position:relative;
+  cursor:pointer;
+}
+
+.film-frame::before{
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:0;
+  right:0;
+  height:8px;
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0px,
+      transparent 10px,
+      #000 10px,
+      #000 18px
+    );
+}
+
+.film-frame img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  display:block;
+  transition:0.5s;
+}
+
+/* ===== หน้าแสดงผล ===== */
+.viewer{
+  display:none;
+  text-align:center;
+  max-height:80vh;
+  overflow-y:auto;
+  padding-right:5px;
+}
+
+.viewer img{
+  width:100%;
+  max-height:60vh;      /* 🔥 แก้ปัญหารูปแนวตั้ง */
+  object-fit:contain;   /* ไม่โดนครอป */
+  border:8px solid black;
+  margin-bottom:15px;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* พิมพ์ทีละตัว */
+.typewriter::after{
+  content:"|";
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%{opacity:1;}
+  50%{opacity:0;}
+  100%{opacity:1;}
+}
+
+.text{
+  min-height:60px;
+  font-size:15px;
+  color:#ff8080;
+  margin-bottom:15px;
+}
+
+/* ปุ่มย้อนกลับลอยอยู่ด้านล่าง */
+.back-btn{
+  position:sticky;
+  bottom:10px;
+  padding:8px 20px;
+  border:none;
+  border-radius:20px;
+  background:#d94c4c;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+<div class="red-light"></div>
+
+<!-- 🎵 เพลง 4 เพลง -->
+<div style="width:0;height:0;overflow:hidden;">
+<iframe id="ytplayer"
+src="https://www.youtube.com/embed/lqWP-nJF0kA?playlist=lqWP-nJF0kA,WqXwmzSHsJk,KWt0sSMr1hw,XdzuNMlTC2U&loop=1"
+allow="autoplay">
+</iframe>
+</div>
+
+<div class="film-board">
+
+<div id="main">
+<h1>Happy Anniversary 🐰💞</h1>
+<button class="music-btn" onclick="playMusic()">เปิดเพลง 🎵</button>
+
+<div class="grid">
+  <div class="film-frame" onclick="openPic(1)">
+    <img src="img1.jpg">
+  </div>
+  <div class="film-frame" onclick="openPic(2)">
+    <img src="img2.jpg">
+  </div>
+  <div class="film-frame" onclick="openPic(3)">
+    <img src="img3.jpg">
+  </div>
+  <div class="film-frame" onclick="openPic(4)">
+    <img src="img4.jpg">
+  </div>
+</div>
+</div>
+
+<div class="viewer" id="viewer">
+  <img id="bigImg">
+  <div id="text" class="text typewriter"></div>
+  <button class="back-btn" onclick="goBack()">ย้อนกลับ</button>
+</div>
+
+</div>
+
+<script>
+function playMusic(){
+  let iframe=document.getElementById("ytplayer");
+  iframe.src += "&autoplay=1";
+}
+
+function typeWriter(el,text,speed=40){
+  el.innerHTML="";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+function openPic(num){
+  document.getElementById("main").style.display="none";
+  document.getElementById("viewer").style.display="block";
+
+  let img=document.getElementById("bigImg");
+  let text=document.getElementById("text");
+  let message="";
+
+  if(num==1){
+    img.src="img1.jpg";
+    message="ครั้งแรกของการที่เบ๊บตกหลุมที่เราขุดไว้ จับมือไว้แน่นไม่ปล่อยหรอก 💞";
+  }
+  if(num==2){
+    img.src="img2.jpg";
+    message="first concert ที่ไปด้วยกัน สนุกมากก 🎶💕";
+  }
+  if(num==3){
+    img.src="img3.jpg";
+    message="ปีแรกที่ไปฉลองวันครบรอบ ขอบคุณนะคะ ที่มาเข้าเป็น My Valentine day 💖";
+  }
+  if(num==4){
+    img.src="img4.jpg";
+    message="อยู่ด้วยกันไปนานๆนะคะ กาตุ่ยย 🐰💞";
+  }
+
+  typeWriter(text,message,45);
+}
+
+function goBack(){
+  document.getElementById("main").style.display="block";
+  document.getElementById("viewer").style.display="none";
+}
+</script>
+
+</body>
+</html>
